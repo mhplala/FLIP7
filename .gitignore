@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dist-release/
+dist-public/
+dist-cinema/
+dist-next/
+FLIP7-source*.zip
+.DS_Store
+*.log
+.env*
+__pycache__/
+*.blend1
+
+# Local exports and invitation images
+/flip7-trailer.mp4
+/previews/*
+!/previews/showdown.mp4
+!/previews/last-hand.jpg

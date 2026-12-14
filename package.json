@@ -1,0 +1,36 @@
+{
+  "name": "flip7-night-shift",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "npm run build && node server.mjs --dist",
+    "build": "vite build",
+    "preview": "node server.mjs --dist",
+    "preview:cinema": "node lab/build.mjs && HOST=127.0.0.1 PORT=7199 DIST_DIR=dist-cinema node server.mjs --dist",
+    "check:knock": "node test/knock.mjs",
+    "check:sight": "node test/sight.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check:browser": "node test/browser.mjs",
+    "check:invite": "node test/invite.mjs",
+    "check:table": "node test/table.mjs",
+    "check:layout": "node test/layout.mjs",
+    "check:experience": "node test/experience.mjs",
+    "check:audio": "node test/audio.mjs",
+    "check:visual": "node test/visual.mjs"
+  },
+  "dependencies": {
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/rye": "^5.3.1",
+    "lucide-static": "^1.91.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "vite": "^8.4.3"
+  }
+}

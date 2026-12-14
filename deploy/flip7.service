@@ -1,0 +1,27 @@
+[Unit]
+Description=Seven Tavern multiplayer rooms
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/flip7/current
+Environment=HOST=127.0.0.1
+Environment=PORT=7187
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server.mjs --dist
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=384M
+TasksMax=64
+LimitNOFILE=4096
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

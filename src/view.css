@@ -1,0 +1,102 @@
+.cinema[data-mode=play]{touch-action:none}
+.cinema .modal,.cinema .results{touch-action:pan-y}
+.cinema .lens[aria-pressed=true]{color:#ffd98a;border-color:#eab9699c}
+.cinema .lens[aria-pressed=false]{opacity:.7}
+.cinema .lens[aria-pressed=false]:after{content:"";position:absolute;width:1.4em;height:1.5px;transform:rotate(45deg);background:currentColor}
+.cinema .seat .lead,.cinema .self .lead{display:flex;color:#ffd16f;font-size:.96em}
+.cinema .lead svg{display:block;height:1.07em;width:1.07em;color:inherit;fill:#b578227a}
+.cinema .nameplate:has(.lead) .nametag{gap:.22em}
+.cinema .tracked .nameplate{border-color:#eab871}
+.cinema .tableNote.viewing{gap:0;top:55.5%;z-index:1}
+.cinema .tableNote.viewing button{
+  padding:.48em 1.12em;border-radius:2em;color:#fff2c8;gap:.59em;
+  background:linear-gradient(110deg,#120d08cf,#291d14d9);border:1px solid #d9ab667a;
+  box-shadow:0 3px 9px #08050457;font-size:clamp(11px,min(1.26vw,1.91vh),19px)
+}
+.cinema .viewing span{color:#eac690;font-size:.83em;padding-left:.69em;border-left:1px solid #d5a36561}
+.cinema .spectate{gap:.6em;font-size:clamp(13px,min(1.39vw,2.12vh),22px)}
+.cinema .spectate button{
+  gap:.45em;color:#ffe9c2;border-radius:.58em;min-height:2.84em;padding:.3em 1.16em;
+  font-weight:660;letter-spacing:.05em;border:1px solid #bb8d54;
+  background:linear-gradient(#472b1c,#24140d 67%,#28180f);
+  box-shadow:inset 0 0 0 2px #211108,inset 0 0 0 3px #f4cc8033,0 .22em .6em #000a
+}
+.cinema .spectate .rap{background:linear-gradient(#84603d,#4e321e);color:#fff1cb}
+.cinema .spectate .call[aria-pressed=true]{background:linear-gradient(#ffe4a0,#edac49);box-shadow:0 1px 13px #ffb44a40;color:#2b1b0b}
+.cinema .spectate button:hover:enabled{background:#795025}
+.cinema .spectate button:disabled:not([aria-pressed=true]){opacity:.54}
+.cinema .watching .seat.current:before{display:none}
+#verdict{position:absolute;top:62%;left:50%;z-index:7;pointer-events:none;transform:translate(-50%,8px);opacity:0;transition:.21s;letter-spacing:.045em;white-space:nowrap;font-size:clamp(12px,1.85vh,20px);font-weight:700;color:#ffdf93;text-shadow:0 1px 3px #110805,0 2px 10px #160900}
+#verdict.appear{opacity:1;transform:translate(-50%,0)}
+#rehearsal{position:fixed;inset:0;display:grid;place-items:center;z-index:45;text-align:center;isolation:isolate;background:linear-gradient(#0d0603ad,#160c05bd 40%,#120600da);backdrop-filter:blur(3px)}
+#rehearsal small{color:#ecbf78;letter-spacing:.28em;font-size:.84em}
+#rehearsal h1{font-family:var(--serif);font-weight:900;font-size:clamp(35px,min(11vw,10vh),104px);letter-spacing:.08em;margin:.24em auto .23em;color:#ffe6b4;text-shadow:0 4px 9px #100600}
+#rehearsal p{color:#f0d8b7;line-height:1.85;font-size:clamp(13px,1.98vh,24px);margin-bottom:1.7em}
+#rehearsal a{color:#ead1a8;font-size:.92em;display:block;text-underline-offset:5px;margin-top:1.65em}
+#rehearsal .bevel{min-width:11em}
+@media(max-aspect-ratio:1/1){
+ .cinema .spectate{font-size:clamp(11px,3.3vw,15px);gap:.37em}
+ .cinema .spectate button{padding:.32em .71em;min-height:3.23em}
+ .cinema .spectate svg{display:none}
+ .cinema .tableNote.viewing{top:55%}
+ .cinema .tableNote.viewing button{font-size:clamp(11px,2.87vw,17px)}
+ .cinema[data-mode=play] nav{gap:.27em}
+ .cinema[data-mode=play] nav button{width:2.66em;height:2.66em}
+ .cinema[data-mode=play] nav .guide{display:none}
+ .cinema .opponents .lead{display:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .cinema .spectate button{padding:.22em .86em;font-size:12px}
+ .cinema .tableNote.viewing button{font-size:10px}
+ .cinema .viewing span{display:none}
+ .cinema[data-mode=play] nav{gap:.43em}
+ .cinema[data-mode=play] nav .guide{display:none}
+}
+.cinema.dealing.watching .opponents:not(.standby){opacity:0;transition:opacity .18s;visibility:hidden}
+.cinema .watchScore{white-space:nowrap;color:#f6d9a3;padding:.7em 1em;font-size:1.1em;font-weight:650;letter-spacing:.06em;text-shadow:0 2px 4px #170800}
+.cinema .watchScore:before,.cinema .watchScore:after{content:'◆';font-size:.6em;color:#c49153;margin:0 1em}
+.cinema #verdict.appear{top:56%;max-width:86vw;overflow:hidden;text-overflow:ellipsis;padding:.46em 1em;background:#190e07ea;border:1px solid #af8248;border-radius:1em}
+.cinema:has(#verdict.appear) .tableNote{opacity:0}
+.cinema:has(#verdict.appear) .turn{z-index:2}
+.cinema.dealing #verdict.appear{top:11%;pointer-events:none}
+@media(max-aspect-ratio:1/1){
+ .cinema.dealing #verdict.appear{top:15%}
+ .cinema .watchScore{font-size:13px}
+}
+
+.cinema .config{flex-wrap:wrap;row-gap:.7em}
+.cinema .config button{padding:.45em .6em}
+.cinema .config>div{gap:.43em;white-space:nowrap}
+.cinema .pace svg{color:#eac690}
+.cinema .stakes{top:55.4%}
+.cinema .stakes #event{
+  background:linear-gradient(#24170def,#100a07ea);border:1px solid #dfae618f;
+  padding:.36em 1em;color:#f7e2c0;border-radius:2em;box-shadow:0 3px 10px #0a050468;
+  font-size:clamp(11px,min(1.16vw,1.86vh),20px);gap:.55em
+}
+.stakes #event span{display:flex;align-items:center;gap:.48em;border-left:1px solid #c4915357;padding-left:.72em}
+.stakes #event b{font:600 1.28em/1.16 Oswald;color:#ffd16f}
+.cinema.hunted .turn .decor{color:#ffba7e;text-shadow:0 2px 4px #1f0801,0 0 12px #ce5117}
+.cinema.hunted #vignette{box-shadow:inset 0 0 12vw #5a0f05a6}
+#gain{
+  position:fixed;z-index:4;top:49%;left:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:.48em;white-space:nowrap;pointer-events:none;
+  font:900 clamp(17px,3.35vh,42px) var(--serif);letter-spacing:.08em;color:#ffe5a1;
+  text-shadow:0 2px 3px #210902,0 1px 8px #361605,0 0 1em #ed971b;
+  padding:.14em 1.3em;background:linear-gradient(90deg,transparent,#230f04d4 24% 76%,transparent);opacity:0
+}
+#gain:empty{display:none}
+#gain b{font:700 1.48em/1.2 Oswald;letter-spacing:0;color:#fff5cf}
+#gain[data-tier="3"]{color:#fff5d5;filter:drop-shadow(0 0 .46em #f09b2e)}
+#gain:before,#gain:after{content:'◆';font-size:.46em;color:#ffc359}
+@media(max-aspect-ratio:1/1){
+  .cinema .stakes .deckLabel{display:none}
+  .cinema .stakes #event{font-size:clamp(10px,2.87vw,16px);padding:.5em .74em;gap:.4em}
+  .cinema .config button{padding:.43em}
+  .cinema .config>div:first-child{width:100%;justify-content:space-between}
+  .cinema .opponents .seat .lead{display:flex;position:absolute;top:-.8em;left:-.28em;filter:drop-shadow(0 1px 2px #000)}
+  #gain{font-size:clamp(16px,5vw,24px)}
+}
+@media(max-height:530px) and (orientation:landscape){
+  .cinema .stakes #event{font-size:10px}
+}
